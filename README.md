@@ -170,6 +170,7 @@ readonly quiz = inject(QuizService);</code></pre>
   <div><h3>Load questions over HTTP</h3><p>Move the question bank to a JSON file and fetch it with <code>HttpClient</code>, adding loading and error states.</p></div>
   <div><h3>Categories and difficulty</h3><p>Filter the bank by category before <code>begin()</code> and track scores per category.</p></div>
   <div><h3>Persist results</h3><p>Save best scores to <code>localStorage</code> and show a history view with the router.</p></div>
+  <div><h3>Add more Trivia Presets</h3><p>Would like there to be multiple trivia categories (a la Jeopardy) that users can interact with and have questions generated for.</p></div>
   <div><h3>Cover the timer</h3><p>Add tests for timeout behaviour using fake timers.</p></div>
 </div>
 
