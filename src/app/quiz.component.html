@@ -1,0 +1,64 @@
+<section class="card" aria-live="polite">
+  @if (!quiz.started()) {
+    <h1>TypeScript and Angular quiz</h1>
+    <p class="explain">
+      {{ quiz.bankSize }} questions, {{ quiz.secondsPerQuestion }} seconds each. Questions come in a
+      random order, and you’ll see an explanation after every answer.
+    </p>
+    <button type="button" class="primary" (click)="quiz.begin()">Start quiz</button>
+  } @else if (!quiz.finished()) {
+    <div class="bar" role="progressbar" [attr.aria-valuenow]="quiz.progress()" aria-valuemin="0" aria-valuemax="100">
+      <span [style.width.%]="quiz.progress()"></span>
+    </div>
+    <div class="head">
+      <p class="count">Question {{ quiz.currentIndex() + 1 }} of {{ quiz.total() }}</p>
+      @if (!quiz.answered()) {
+        <p class="time" [class.low]="quiz.timeLeft() <= 5">{{ quiz.timeLeft() }}s left</p>
+      }
+    </div>
+    <h1>{{ quiz.current().text }}</h1>
+
+    <ul class="options">
+      @for (option of quiz.current().options; track $index) {
+        <li>
+          <button
+            type="button"
+            class="option"
+            [class.correct]="optionState($index) === 'correct'"
+            [class.wrong]="optionState($index) === 'wrong'"
+            [disabled]="quiz.answered()"
+            (click)="quiz.select($index)">
+            {{ option }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    @if (quiz.answered()) {
+      @if (quiz.timedOut()) {
+        <p class="timeout">Time's up. The correct answer is highlighted.</p>
+      }
+      <p class="explain">{{ quiz.current().explanation }}</p>
+      <button type="button" class="primary" (click)="quiz.next()">
+        {{ quiz.isLast() ? 'See results' : 'Next question' }}
+      </button>
+    }
+  } @else {
+    <p class="count">Quiz complete</p>
+    <h1>{{ quiz.score() }} / {{ quiz.total() }}</h1>
+    <p class="explain">{{ verdict }}</p>
+
+    <ol class="review">
+      @for (q of quiz.questions(); track q.id; let i = $index) {
+        <li [class.correct]="quiz.answers()[i] === q.correctIndex" [class.wrong]="quiz.answers()[i] !== q.correctIndex">
+          {{ q.text }}
+          @if (quiz.answers()[i] !== q.correctIndex) {
+            <small>Answer: {{ q.options[q.correctIndex] }}</small>
+          }
+        </li>
+      }
+    </ol>
+
+    <button type="button" class="primary" (click)="quiz.restart()">Retake quiz</button>
+  }
+</section>

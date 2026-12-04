@@ -1,12 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { QuizComponent } from './quiz.component';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  imports: [QuizComponent],
+  template: `<app-quiz />`,
 })
-export class App {
-  protected readonly title = signal('quiz-app');
-}
+export class App {}
