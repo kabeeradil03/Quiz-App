@@ -15,67 +15,6 @@ Once the server is running, open your browser and navigate to `http://localhost:
 Welcome! This is an application I built using AI agents and my understanding of Angular and Typescript processes. I built it to showcase my love for trivia and help myself understand Angular as I continue to learn more about it. I plan to adjust it to have multiple trivia presets with generated questions.
 
 [Angular Quiz App_ Project Breakdown.html](https://github.com/user-attachments/files/35882451/Angular.Quiz.App_.Project.Breakdown.html)
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Angular Quiz App: Project Breakdown</title>
-<style>
-:root{
-  --bg:#f4f6fa; --surface:#ffffff; --ink:#0f1b2d; --muted:#4f5b6e; --line:#d5dce6;
-  --accent:#2f5bff; --accent-ink:#ffffff; --code-bg:#0f1b2d; --code-ink:#e6ecf7; --good:#1f8a5b; --bad:#c8423a;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b1220; --surface:#121b2e; --ink:#e8eef9; --muted:#9aa8bf; --line:#26334d;
-    --accent:#7d9bff; --accent-ink:#0b1220; --code-bg:#060b16; --code-ink:#dce6f8; --good:#4fc08d; --bad:#f07a72;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0b1220; --surface:#121b2e; --ink:#e8eef9; --muted:#9aa8bf; --line:#26334d;
-  --accent:#7d9bff; --accent-ink:#0b1220; --code-bg:#060b16; --code-ink:#dce6f8; --good:#4fc08d; --bad:#f07a72;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
-h1{font-size:clamp(2rem,6vw,2.9rem);letter-spacing:-.01em}
-h2{font-size:1.65rem;margin:3.2rem 0 .8rem;padding-top:1.6rem;border-top:1px solid var(--line)}
-h3{font-size:1.2rem;margin:2rem 0 .5rem}
-p{margin:.6rem 0}
-a{color:var(--accent)}
-.lede{font-size:1.15rem;color:var(--muted);max-width:38rem;margin-top:1rem}
-.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
-.facts li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.25rem .85rem;font-size:.9rem}
-.toc{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:2rem 0 0;padding:0;list-style:none;font-size:.95rem}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.05em .35em}
-.scroll{overflow-x:auto;max-width:100%}
-pre{margin:1rem 0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:1rem 1.1rem;font:.85rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
-pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
-.file{font:.85rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);margin:1.2rem 0 -.6rem}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
-th,td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
-th{font-weight:600;color:var(--muted)}
-td:first-child{white-space:nowrap}
-.note{background:var(--surface);border-left:4px solid var(--accent);border-radius:6px;padding:.8rem 1rem;margin:1.2rem 0}
-.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1.2rem 0;overflow-x:auto}
-ol.steps{padding-left:1.3rem}
-ol.steps li{margin:.5rem 0}
-dl{margin:1rem 0}
-dt{font-weight:600;margin-top:1.1rem}
-dd{margin:.25rem 0 0;color:var(--muted)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
-.cols div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem}
-.cols h3{margin-top:0;font-size:1.05rem}
-footer{margin-top:3.5rem;color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style>
-</head>
-<body>
-<main>
 
 <header>
   <h1>Angular Quiz App</h1>
