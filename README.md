@@ -14,6 +14,8 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 Welcome! This is an application I built using AI agents and my understanding of Angular and Typescript processes. I built it to showcase my love for trivia and help myself understand Angular as I continue to learn more about it. I plan to adjust it to have multiple trivia presets with generated questions.
 
+Listed below is an HTML site that further discusses how the application works, cheers!
+
 [Angular Quiz App_ Project Breakdown.html](https://github.com/user-attachments/files/35882451/Angular.Quiz.App_.Project.Breakdown.html)
 
 <header>
@@ -175,106 +177,7 @@ readonly quiz = inject(QuizService);</code></pre>
 
 </main>
 
-<!--claude-mermaid-runtime-begin:4550-->
-<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
-<script src="/_runtime/mermaid-11.16.1.min.js"></script>
-<script>(function(){
-if(typeof mermaid==='undefined')return;
-var atLoad=mermaid.startOnLoad;
-mermaid.startOnLoad=false;
-mermaid.registerExternalDiagrams([{id:'eventmodeling',detector:function(){return false;},loader:function(){return Promise.reject(new Error('not drawn'));}}]);
-try{mermaid.detectType('eventmodeling\ntf 01 evt A');}catch(e){if(e.name==='UnknownDiagramError'){mermaid.startOnLoad=atLoad;return;}}
-throw new Error('Mermaid guard is not in effect');
-})();
-(function(){
-var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
-if(typeof mermaid==='undefined')return;
-var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
-if(!pres.length)return;
-var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-var root=document.documentElement;
-function source(el){
-var out='';
-for(var n=el.firstChild;n;n=n.nextSibling){
-if(n.nodeType===3)out+=n.data;
-else if(n.nodeName==='BR')out+='<br>';
-else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
-}
-return out;
-}
-var items=pres.map(function(pre){
-var mount=document.createElement('div');mount.className='mermaid-diagram';
-return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
-});
-var seq=0;
-var renderGen=0;
-var lastKey='';
-function token(){
-try{return window.crypto.getRandomValues(new Uint32Array(4)).join('-');}
-catch(e){return Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);}
-}
-function pageBg(fallback){
-var els=[document.body,document.documentElement];
-for(var i=0;i<els.length;i++){
-var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
-if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
-}
-return fallback;
-}
-function render(){
-var theme=root.getAttribute('data-theme');
-var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
-var pal=dark?CFG.palettes.dark:CFG.palettes.light;
-var bg=pageBg(pal.bg);
-var key=(dark?'d':'l')+'|'+bg;
-if(key===lastKey)return;
-lastKey=key;
-var gen=++renderGen;
-var font=getComputedStyle(document.body).fontFamily||'sans-serif';
-var nat={useMaxWidth:false};
-mermaid.initialize({
-startOnLoad:false,securityLevel:'strict',theme:'base',
-flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
-gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
-quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
-packet:nat,kanban:nat,architecture:nat,radar:nat,
-themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
-primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
-nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
-clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
-darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
-attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
-fontSize:'16px',fontFamily:font},
-themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
-});
-items.forEach(function(it){
-var name='claude-mermaid-'+seq++;
-var id='claude-mermaid-'+token();
-mermaid.render(id,it.src).catch(function(e){
-if(it.src===it.text)throw e;
-return mermaid.render(id,it.text);
-}).then(function(r){
-if(gen!==renderGen)return;
-var prev=it.pre.previousElementSibling;
-if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
-it.mount.innerHTML=r.svg.split(id).join(name);
-if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
-it.pre.style.display='none';
-},function(){
-var scratch=document.getElementById(id);
-if(scratch)scratch.parentNode.removeChild(scratch);
-scratch=document.getElementById('d'+id);
-if(scratch)scratch.parentNode.removeChild(scratch);
-if(gen!==renderGen)return;
-if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
-it.pre.style.display='';
-});
-});
-}
-render();
-if(mq&&mq.addEventListener)mq.addEventListener('change',render);
-if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
-})();</script>
+
 <!--claude-mermaid-runtime-end-->
 </body>
 </html>
